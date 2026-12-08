@@ -8,7 +8,7 @@ export const site = {
   name: 'HardTech Visionaries',
   shortName: 'HTV',
   url: 'https://hardtechvisionaries.com',
-  email: 'contact@hardtechvisionaries.com', // TODO: confirm this mailbox or alias exists in the HTV M365 tenant
+  email: 'contact@hardtechvisionaries.com',
   // Same landline and booking page as the TEF site (ETNW Consulting is the provider for now).
   phone: '+49 89 55273295',
   phoneE164: '+498955273295', // digits only, for tel: hrefs
