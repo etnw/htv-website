@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title={`Page not found | ${site.name}`} description="Page not found." noindex={true}>
+  <main id="main" class="legal">
+    <div class="wrap wrap-narrow">
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist. <a href="/">Back to the home page</a>.</p>
+    </div>
+  </main>
+</BaseLayout>

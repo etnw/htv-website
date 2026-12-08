@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Deployed to the HTV Cloudflare account (not the personal one that serves TEF).
+  // The account is chosen by CLOUDFLARE_ACCOUNT_ID in the GitHub Actions secrets.
+  "name": "htv-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  // Branch pushes are uploaded with `wrangler versions upload`, which creates a
+  // version without promoting it; preview URLs make each one viewable.
+  "preview_urls": true,
+  // Uncomment once the site is ready to replace whatever answers on the domain today.
+  // Cloudflare then creates the DNS record and certificate itself. It fails if an
+  // A, AAAA or CNAME record already exists on the apex: delete that first.
+  // "routes": [
+  //   { "pattern": "hardtechvisionaries.com", "custom_domain": true },
+  //   { "pattern": "www.hardtechvisionaries.com", "custom_domain": true }
+  // ]
+}
