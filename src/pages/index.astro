@@ -1,59 +1,243 @@
 ---
+// Home page: structure and text from Navneeta's draft. The draft's enquiry form
+// is not included in this version; contact is the booking link and email.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
 <BaseLayout title={site.name} description={site.description}>
-  <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow">{site.hero.eyebrow}</span>
-        <h1>{site.hero.headline}</h1>
-        <p class="lede">{site.hero.lede}</p>
-        <a class="button" href="#contact">Get in touch</a>
-      </div>
-    </section>
+<main id="main">
 
-    <section class="section" aria-labelledby="focus-h">
-      <div class="wrap">
-        <h2 id="focus-h" class="section-label">What we do</h2>
-        <div class="grid grid-3">
-          {site.focus.map((f, i) => (
-            <article class="card">
-              <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </article>
-          ))}
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Bringing <span class="q">&lsquo;hard&rsquo;</span> vision to life</h1>
+    <div class="cta">
+      <a class="p" href="#contact">Book a call</a>
+      <a class="s" href="#offer">See what we offer</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="hd">
+      <span class="lab">About</span>
+      <h2>Who we are</h2>
+    </div>
+    <div class="points" id="points">
+      <div class="pt">
+        <h3>We are builders at heart and engineers by education</h3>
+        <ul>
+          <li>We not only talk but also have walked the talk, quite literally</li>
+          <li>We have built hardtech &mdash; an IC, a system on chip, a module or just PCBs, you name it &mdash; before strategising it</li>
+        </ul>
+      </div>
+      <div class="pt">
+        <h3>We are dreamers</h3>
+        <ul>
+          <li>We dream about bringing great technologies from idea and dreams to life</li>
+        </ul>
+      </div>
+      <div class="pt">
+        <h3>We are system thinkers</h3>
+        <ul>
+          <li>We address complex and interconnected challenges via systems thinking</li>
+        </ul>
+      </div>
+      <div class="pt">
+        <h3>We are storytellers</h3>
+        <ul>
+          <li>We have experience in working across the supply chain with various stakeholders</li>
+          <li>We can talk the language of technical experts but also the language of a purchasing guy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="focus">
+  <div class="wrap">
+    <div class="hd">
+      <span class="lab">Focus areas</span>
+    </div>
+    <div class="fgrid">
+      <article>
+        <h3>Silicon</h3>
+        <ul><li>Low-power computing</li><li>Edge AI and AI compute</li><li>Sensors</li><li>RF</li><li>Discretes</li><li>EDA and design tooling</li></ul>
+      </article>
+      <article>
+        <h3>IoT</h3>
+        <ul><li>Device and module strategy</li><li>Connectivity choices</li><li>Platform and ecosystem plays</li><li>Volume ramp and channel</li></ul>
+      </article>
+      <article>
+        <h3>Security</h3>
+        <ul><li>Cybersecurity</li><li>Hardware security</li><li>IoT security</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offer">
+  <div class="wrap">
+    <div class="hd">
+      <span class="lab">What we offer</span>
+      <h2>Defined assignments, not open-ended retainers</h2>
+      <p>Each engagement has a scope and a decision at the end of it.</p>
+    </div>
+    <div class="offer">
+      <article class="o-co">
+        <h3><em>For</em>Companies</h3>
+        <ul>
+          <li><b>Market expansion</b></li>
+          <li><b>Opportunity sprint</b><span>A defined assignment to decide which opportunity to pursue first &mdash; including conversations with customers, partners and public bodies.</span></li>
+          <li><b>Partner entry and engagement</b></li>
+          <li><b>Go-to-market collateral and training</b></li>
+          <li><b>Keynotes and workshops</b></li>
+        </ul>
+      </article>
+      <article class="o-st">
+        <h3><em>For</em>Ambitious startups</h3>
+        <ul>
+          <li><b>Market expansion</b></li>
+          <li><b>Opportunity sprint</b><span>A defined assignment to decide which opportunity to pursue first &mdash; including conversations with customers, partners and public bodies.</span></li>
+          <li><b>Partner entry and engagement</b></li>
+          <li><b>Go-to-market collateral and training</b></li>
+          <li><b>Public funding paths and proposal writing</b></li>
+          <li><b>Visionary-style pitch training</b></li>
+          <li><b>Keynotes and workshops</b></li>
+        </ul>
+      </article>
+      <article class="o-in">
+        <h3><em>For</em>Investors</h3>
+        <ul>
+          <li><b>Investment due diligence</b></li>
+          <li><b>Understanding of specific technologies</b></li>
+          <li><b>Keynotes and workshops</b></li>
+        </ul>
+      </article>
+      <article class="o-un">
+        <h3><em>For</em>Universities and research institutes</h3>
+        <ul>
+          <li><b>Industry engagement programmes</b><span>Driving realisation of research into market-ready products.</span></li>
+          <li><b>Keynotes and workshops</b></li>
+        </ul>
+      </article>
+      <article class="o-ch">
+        <h3><em>For</em>Channel partners and distributors</h3>
+        <p class="soon">Scope in development. Talk to us about what you need and we will tell you honestly whether we are the right people for it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="hd">
+      <span class="lab">Team</span>
+    </div>
+    <div class="team">
+      <div class="member">
+        <div class="photo">
+          <img src="/img/team-navneeta.jpg" alt="Navneeta Deo" width="700" height="700" loading="lazy">
         </div>
+        <h3>Navneeta Deo</h3>
+        <p class="role">Co-Founder</p>
+        <a class="mail" href="mailto:navneeta@hardtechvisionaries.com">navneeta@hardtechvisionaries.com</a>
+        <a class="li" href="https://www.linkedin.com/in/navdeo/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM10.1 9.5V21h5.16v-6.2c0-1.64.31-3.22 2.34-3.22 2 0 2.03 1.87 2.03 3.33V21h5.16v-7.1c0-4.3-.93-7.03-5.07-7.03-1.99 0-3.33 1.09-3.88 2.13h-.07V9.5H10.1z"/></svg>
+          LinkedIn
+        </a>
       </div>
-    </section>
-
-    <section class="section section-alt" aria-labelledby="founders-h">
-      <div class="wrap">
-        <h2 id="founders-h" class="section-label">Founders</h2>
-        <div class="grid grid-2">
-          {site.founders.map((p) => (
-            <article class="person">
-              <h3>{p.name}</h3>
-              <p class="person-role">{p.role}</p>
-              <p>{p.bio}</p>
-              {p.linkedin && <a class="text-link" href={p.linkedin} rel="noopener">LinkedIn</a>}
-            </article>
-          ))}
+      <div class="member">
+        <div class="photo">
+          <img src="/img/team-etienne.jpg" alt="Etienne Winkelmuller" width="400" height="400" loading="lazy">
         </div>
+        <h3>Etienne Winkelmuller</h3>
+        <p class="role">Co-Founder</p>
+        <a class="mail" href="mailto:etienne@hardtechvisionaries.com">etienne@hardtechvisionaries.com</a>
+        <a class="li" href="https://www.linkedin.com/in/etiennewinkelmuller/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM10.1 9.5V21h5.16v-6.2c0-1.64.31-3.22 2.34-3.22 2 0 2.03 1.87 2.03 3.33V21h5.16v-7.1c0-4.3-.93-7.03-5.07-7.03-1.99 0-3.33 1.09-3.88 2.13h-.07V9.5H10.1z"/></svg>
+          LinkedIn
+        </a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="contact" class="section contact" aria-labelledby="contact-h">
-      <div class="wrap">
-        <h2 id="contact-h">{site.contact.heading}</h2>
-        <p class="lede">{site.contact.text}</p>
-        <p class="contact-links">
-          <a class="button" href={`mailto:${site.email}`}>{site.email}</a>
-          <a class="text-link" href={site.booking} rel="noopener">Book a call</a>
-          {site.linkedin && <a class="text-link" href={site.linkedin} rel="noopener">LinkedIn</a>}
-        </p>
+<section class="band news" id="news">
+  <div class="wrap">
+    <div class="hd">
+      <span class="lab">News and press</span>
+    </div>
+
+    <div class="row">
+      <figure class="shot"><img src="/img/munich-techexpo.jpg" alt="Navneeta Deo delivering the Munich TechExpo keynote in front of a slide reading Low Power and Secure Computing" loading="lazy" width="900" height="675"></figure>
+      <div>
+        <div class="ev">Munich TechExpo 2026<span>Munich &middot; 2026</span></div>
+        <p class="kind">Keynote</p>
+        <p class="ttl">Low Power &amp; Secure Computing &mdash; State of Silicon Startups</p>
+        <p class="meta">Navneeta Deo</p>
       </div>
-    </section>
-  </main>
+      <span></span>
+    </div>
+
+    <div class="row">
+      <figure class="shot"><img src="/img/things-conference.jpg" alt="Navneeta Deo recording The Things Podcast with Leonard Lee at The Things Conference in Amsterdam" loading="lazy" width="900" height="315"></figure>
+      <div>
+        <div class="ev">The Things Conference 2026<span>Amsterdam &middot; September 2026</span></div>
+        <p class="kind">Talk and podcast</p>
+        <p class="ttl">Designing over a Decade &mdash; What Edge AI Changed in IoT Devices and in Go-to-Market</p>
+        <p class="meta">Navneeta Deo, speaker. Also recorded for The Things Podcast with Leonard Lee: &ldquo;What Went Extinct in IoT: Edge AI, Security and Chip Start-ups&rdquo;.</p>
+      </div>
+      <a class="go" href="https://www.youtube.com/watch?v=9Pnmc7MQbrY" target="_blank" rel="noopener noreferrer">Watch</a>
+    </div>
+
+    <div class="row">
+      <figure class="shot"><img src="/img/semicon.jpg" alt="Navneeta Deo on the SEMICON Europa panel stage with four other panellists" loading="lazy" width="900" height="674"></figure>
+      <div>
+        <div class="ev">SEMICON Europa 2026<span>Munich &middot; November 2026</span></div>
+        <p class="kind">Panel</p>
+        <p class="ttl">Prompt or Perish? How AI is Revolutionising Skills, Hiring &amp; Workplace Ethics</p>
+        <p class="meta">Navneeta Deo, panellist &middot; moderated by Irene Da Pont, SEMI Europe</p>
+      </div>
+      <span></span>
+    </div>
+
+    <div class="row">
+      <figure class="shot"><img src="/img/electronica.jpg" alt="Navneeta Deo recording a podcast at the Embedded Executive studio at electronica" loading="lazy" width="900" height="675"></figure>
+      <div>
+        <div class="ev">electronica 2026<span>Munich &middot; November 2026</span></div>
+        <p class="kind">Podcast</p>
+        <p class="ttl">Recorded on the show floor with Embedded Computing Design, for Silicon Catalyst.</p>
+        <p class="meta">Navneeta Deo</p>
+      </div>
+      <a class="go" href="https://www.youtube.com/watch?v=QHdzW0pcTW0" target="_blank" rel="noopener noreferrer">Watch</a>
+    </div>
+
+    <div class="row">
+      <figure class="shot"><img src="/img/gscm.jpg" alt="Navneeta Deo speaking on stage at the Global Semiconductor Conference Malta" loading="lazy" width="900" height="668"></figure>
+      <div>
+        <div class="ev">GSCM 2026<span>Malta &middot; 16&ndash;17 November 2026</span></div>
+      </div>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="lab">Contact us</span>
+      <h2>Start with a call</h2>
+    </div>
+
+    <div class="book">
+      <h3>Book a 30-minute call</h3>
+      <p class="reach">We operate globally and work with clients wherever they are. Based in Germany.</p>
+      <a class="bk" href={site.booking} target="_blank" rel="noopener noreferrer">Open the calendar</a>
+      <p class="or">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
 </BaseLayout>

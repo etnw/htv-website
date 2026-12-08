@@ -8,9 +8,12 @@ Astro static site, served by Cloudflare Workers (static assets) from the **HTV C
 
 | What | Where |
 | --- | --- |
-| All copy and company facts | `src/data/site.ts` |
+| Home page copy | `src/pages/index.astro` |
+| Company facts (name, email, booking link, legal data) | `src/data/site.ts` |
+| Datenschutz text | `src/data/datenschutz.ts` |
+| Images | `public/img/` |
 | Pages | `src/pages/` (home, Impressum, Datenschutz, 404) |
-| Styles and palette | `public/styles.css` (colors in `:root`) |
+| Styles and palette | `public/styles.css` (colors in `:root`), design from Navneeta's draft |
 | Deploy pipeline | `.github/workflows/deploy.yml` |
 | Worker config, custom domain | `wrangler.jsonc` |
 
