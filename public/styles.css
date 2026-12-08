@@ -59,21 +59,6 @@ a{color:inherit}
 .hd h2{font-size:clamp(1.25rem,1.9vw,1.6rem);font-stretch:100%;font-weight:600;margin:.85rem 0 0;color:var(--ink-2);letter-spacing:-.01em;line-height:1.25}
 .hd p{margin-top:.9rem;color:var(--ink-2);font-size:clamp(1.02rem,1.2vw,1.16rem)}
 
-/* Who we are: each point arrives as it scrolls into view */
-.points{display:grid;gap:clamp(2.4rem,5vw,4.4rem)}
-.pt{border-left:3px solid var(--hot);padding-left:clamp(1rem,2vw,1.8rem);
-
-  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1),border-color .7s ease}
-.pt.in{opacity:1;transform:none;border-left-color:var(--hot)}
-.pt h3{font-size:clamp(1.5rem,4.3vw,3.2rem);font-stretch:96%;letter-spacing:-.028em;line-height:1.03;color:var(--ink)}
-.pt ul{list-style:none;margin:clamp(1rem,1.8vw,1.5rem) 0 0;padding:0;display:grid;gap:.7rem;max-width:62ch}
-.pt li{font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.55;color:var(--ink-2);padding-left:1.2rem;position:relative;transition:opacity .6s ease,transform .6s ease}
-.pt.in li{opacity:1;transform:none}
-.pt.in li:nth-child(1){transition-delay:.18s}
-.pt.in li:nth-child(2){transition-delay:.32s}
-.pt li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--hot)}
-.js .pt:not(.in){opacity:0;transform:translateY(22px);border-left-color:var(--line-2)}
-.js .pt:not(.in) li{opacity:0;transform:translateY(12px)}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
 .fgrid article{background:var(--panel);padding:clamp(1.5rem,2.6vw,2.2rem)}
 .fgrid h3{font-size:clamp(1.15rem,1.8vw,1.45rem);color:var(--ink)}
@@ -123,7 +108,6 @@ a{color:inherit}
 .foot nav{display:flex;flex-wrap:wrap;gap:1.2rem}
 .foot a{font-family:var(--d);font-weight:600;text-decoration:none;color:var(--ink)}
 .foot a:hover{color:var(--hot)}
-.foot a:hover{color:var(--hot)}
 
 /* Contact: booking link and email only (no form in this version). */
 .contact .book{max-width:560px;margin-top:clamp(1.8rem,3vw,2.6rem)}
@@ -138,3 +122,89 @@ a{color:inherit}
 .legal ul{margin:0 0 1em;padding-left:1.2rem}
 .legal li{padding:.2rem 0}
 .legal address{font-style:normal;line-height:1.75;margin:0 0 1em}
+
+/* ---------------------------------------------------------------------------
+   Design v2. Same palette, type and blocks as the draft; changes:
+   cream body text for legibility, section titles in a left rail on wide
+   screens, numbered "Who we are" rows, a datum grid behind the hero.
+   --------------------------------------------------------------------------- */
+:root{--text:#ece3cb;--text-2:#b9ad8c}
+html{scroll-padding-top:84px}
+a,button{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+
+/* Header: current section is underlined while scrolling. */
+.nav a[aria-current="true"]{border-bottom-color:var(--hot)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(3.5rem,9vw,7.5rem) 0 clamp(3.5rem,8vw,6.5rem)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:64px 64px;background-position:center top;
+  -webkit-mask-image:radial-gradient(ellipse 75% 95% at 88% 25%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 75% 95% at 88% 25%,#000 0%,transparent 72%)}
+.hero .wrap{position:relative}
+.eye{font-family:var(--d);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);
+  display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:0 0 clamp(1.4rem,3vw,2.2rem)}
+.eye span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--hot);margin-right:.6rem;vertical-align:.12em}
+.hero h1{font-size:clamp(2.8rem,8.8vw,7.6rem)}
+.hero .lede{color:var(--text);max-width:60ch}
+
+/* Section header: on wide screens it sits in a left rail and the content fills the rest. */
+.lab{font-size:clamp(1.5rem,2.3vw,2.05rem)}
+.hd p{color:var(--text-2)}
+@media(min-width:1100px){
+  .band>.wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(2rem,4vw,4.5rem);align-items:start}
+  .band .hd{position:sticky;top:100px;margin-bottom:0;max-width:none}
+  .offer{grid-template-columns:repeat(6,1fr)}
+  .o-co,.o-st{grid-column:span 3}
+  .o-in,.o-un,.o-ch{grid-column:span 2}
+}
+
+/* Who we are: numbered rows; each arrives as it scrolls into view. */
+.points{border-top:1px solid var(--line)}
+.pt{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:clamp(.6rem,1.5vw,1.4rem);
+  padding:clamp(1.6rem,3vw,2.5rem) 0;border-bottom:1px solid var(--line-2);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.pt .n{font-family:var(--d);font-weight:700;font-size:.85rem;letter-spacing:.06em;color:var(--hot);padding-top:.55em}
+.pt h3{font-size:clamp(1.45rem,2.7vw,2.3rem);font-stretch:96%;letter-spacing:-.026em;line-height:1.06;color:var(--ink)}
+.pt p{grid-column:2;max-width:58ch;margin:.75rem 0 0;color:var(--text);font-size:clamp(1rem,1.2vw,1.14rem);line-height:1.6}
+.js .pt:not(.in){opacity:0;transform:translateY(22px)}
+@media(max-width:560px){.pt{grid-template-columns:1fr}.pt p{grid-column:1}.pt .n{padding:0 0 .4rem}}
+
+/* Cards */
+.fgrid article,.offer article{transition:background-color .25s ease}
+.fgrid article:hover,.offer article:hover{background:#120e07}
+.fgrid article{box-shadow:inset 0 2px 0 var(--ink)}
+.fgrid li{color:var(--text)}
+.offer li{color:var(--text)}
+.offer li b{color:var(--text)}
+.offer li span,.soon{color:var(--text-2)}
+.offer h3 em{font-family:var(--d);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:.55rem}
+
+/* Team: both portraits in one tone; colour returns on hover. */
+.team{max-width:760px}
+.photo img{filter:grayscale(1) contrast(1.06);transition:filter .4s ease}
+.member:hover .photo img{filter:none}
+.member .role{letter-spacing:.02em}
+
+/* Contact */
+.contact .book{max-width:640px;margin-top:0;box-shadow:inset 0 2px 0 var(--ink)}
+.book h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+.reach{color:var(--text)}
+.or{color:var(--text-2)}
+@media(max-width:1099px){.contact .hd{margin-bottom:clamp(1.6rem,3vw,2.4rem)}}
+
+/* Footer */
+.foot{padding:clamp(2.2rem,4vw,3.2rem) 0 2.4rem;color:var(--text-2)}
+.foot .wrap{align-items:flex-start}
+.foot .who{max-width:34ch}
+.foot .who p{margin:.8rem 0 0;font-size:.92rem;line-height:1.5}
+.foot nav{gap:.55rem 1.3rem}
+.foot .cols{display:flex;flex-wrap:wrap;gap:1.6rem clamp(2rem,5vw,4.5rem)}
+.foot .cols nav{flex-direction:column}
+.foot .cols b{display:block;font-family:var(--d);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.8rem}
+.foot .base{flex:1;margin-top:clamp(1.6rem,3vw,2.4rem);padding-top:1.2rem;border-top:1px solid var(--line-2);font-size:.84rem}
+
+/* Legal pages: cream text for long reading. */
+.legal p,.legal li,.legal address{color:var(--text)}
+.legal a{color:var(--ink)}

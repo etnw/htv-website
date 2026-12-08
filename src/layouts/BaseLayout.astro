@@ -72,14 +72,34 @@ const sections = [
 
   <footer class="foot">
     <div class="wrap">
-      <span>&copy; {year} {site.name}</span>
-      <nav aria-label="Footer">
-        {sections.map((s) => <a href={s.href}>{s.label}</a>)}
-        <a href="/#contact">Contact</a>
-        <a href="/impressum/">Impressum</a>
-        <a href="/datenschutz/">Datenschutz</a>
-      </nav>
+      <div class="who">
+        <a class="mark" href="/" aria-label={`${site.name}, home`}>HARDTECH<br><i>VISIONARIES</i></a>
+        <p>Deep tech advisory for semiconductors, IoT and security.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <b>Site</b>
+          <nav aria-label="Footer">
+            {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+          </nav>
+        </div>
+        <div>
+          <b>Contact</b>
+          <nav aria-label="Contact">
+            <a href={site.booking} target="_blank" rel="noopener noreferrer">Book a call</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </nav>
+        </div>
+        <div>
+          <b>Legal</b>
+          <nav aria-label="Legal">
+            <a href="/impressum/">Impressum</a>
+            <a href="/datenschutz/">Datenschutz</a>
+          </nav>
+        </div>
+      </div>
     </div>
+    <div class="wrap"><p class="base">&copy; {year} {site.name}</p></div>
   </footer>
 
   {!legal && (
@@ -104,6 +124,20 @@ const sections = [
           });
         }, { threshold: 0.25, rootMargin: '0px 0px -12% 0px' });
         pts.forEach(function (p) { io.observe(p); });
+      })();
+      // Header: underline the section currently in view.
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var links = {};
+        nav.querySelectorAll('a[href^="/#"]:not(.btn)').forEach(function (a) { links[a.getAttribute('href').slice(2)] = a; });
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            for (var id in links) links[id].removeAttribute('aria-current');
+            if (links[en.target.id]) links[en.target.id].setAttribute('aria-current', 'true');
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (sec) { spy.observe(sec); });
       })();
     </script>
   )}
