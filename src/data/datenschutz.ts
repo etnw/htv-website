@@ -109,7 +109,7 @@ export const sections: LegalSection[] = [
     blocks: [
       'Die auf dieser Website verwendeten Schriftarten werden ausschliesslich lokal von unserem eigenen Server ausgeliefert. Es besteht keine Verbindung zu Google Fonts oder einem anderen Content Delivery Network für Schriften. Beim Aufruf dieser Website wird dadurch keine IP-Adresse an einen Schriftanbieter übertragen.',
       'Die Website bindet darüber hinaus keine externen Skripte, Karten, Videos, Social-Media-Plugins oder sonstigen Inhalte Dritter ein.',
-      'Die Seite enthält Links zu externen Websites, insbesondere zu LinkedIn, YouTube und zum Terminbuchungsdienst. Diese Links werden erst durch Ihren Klick aktiv. Auf die Datenverarbeitung durch die verlinkten Anbieter haben wir keinen Einfluss; es gelten deren Datenschutzbestimmungen.',
+      'Die Seite enthält Links zu externen Websites, insbesondere zu LinkedIn und zum Terminbuchungsdienst. Diese Links werden erst durch Ihren Klick aktiv. Auf die Datenverarbeitung durch die verlinkten Anbieter haben wir keinen Einfluss; es gelten deren Datenschutzbestimmungen.',
     ],
   },
   {

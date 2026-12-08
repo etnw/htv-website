@@ -17,7 +17,7 @@ export const site = {
 
   // Meta description, taken from Navneeta's draft.
   description:
-    'Hardtech Visionaries is a deep tech advisory firm. We are builders at heart and engineers by education, working with companies, investors, startups and research institutes across silicon, IoT and security.',
+    'HardTech Visionaries is a deep tech advisory firm. We are builders at heart and engineers by education, working with companies, investors, startups and research institutes across silicon, IoT and security.',
 
   // Impressum and Datenschutz. Until HardTech Visionaries exists as a registered
   // company, the provider of this site is ETNW Consulting (sole proprietorship),
