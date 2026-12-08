@@ -9,6 +9,11 @@ export const site = {
   shortName: 'HTV',
   url: 'https://hardtechvisionaries.com',
   email: 'contact@hardtechvisionaries.com', // TODO: confirm this mailbox or alias exists in the HTV M365 tenant
+  // Same landline and booking page as the TEF site (ETNW Consulting is the provider for now).
+  phone: '+49 89 55273295',
+  phoneE164: '+498955273295', // digits only, for tel: hrefs
+  // Opened as a plain link, never embedded. The Datenschutz page has a Zeeg section for it.
+  booking: 'https://zeeg.me/etiennewinkelmullerzeeg/introcall',
   linkedin: '' as string, // TODO: company LinkedIn page URL, once created
 
   // Meta description for search results and link previews, about 150 characters.
@@ -59,20 +64,19 @@ export const site = {
     text: 'TODO: one sentence on who should get in touch and about what.',
   },
 
-  // Impressum and Datenschutz. Depends on the legal form: a UG or GmbH (also
-  // "in Gründung") needs the registered name, Handelsregister court and number,
-  // and the Geschäftsführer. Until the company is registered, the Impressum must
-  // name whoever runs the site (you or both founders, as natural persons).
+  // Impressum and Datenschutz. Until HardTech Visionaries exists as a registered
+  // company, the provider of this site is ETNW Consulting (sole proprietorship),
+  // with the same data as on theenginefactory.com. Replace this block, and review
+  // both legal pages, once the HTV entity is registered.
   legal: {
-    entity: 'TODO: legal name, e.g. HardTech Visionaries GmbH (in Gründung)',
-    representedBy: 'TODO: Geschäftsführer (names)',
-    street: 'TODO: Straße Hausnummer',
-    postalCode: 'TODO',
+    person: 'Etienne Winkelmuller',
+    entity: 'ETNW Consulting (Einzelunternehmen)',
+    street: 'Sendlinger Strasse 29',
+    postalCode: '80331',
     city: 'München',
     country: 'Deutschland',
-    register: '' as string, // e.g. 'Amtsgericht München, HRB 123456'; leave empty until registered
-    vatId: '' as string, // USt-IdNr., once issued; leave empty until then
-    responsibleForContent: 'TODO: name(s) and address per § 18 Abs. 2 MStV',
+    vatId: 'DE461952429',
+    taxNumber: '148/203/21503',
   },
 
   ogImage: '/og.png', // TODO: 1200 x 630 share image; none in /public yet
