@@ -12,11 +12,9 @@
   // Branch pushes are uploaded with `wrangler versions upload`, which creates a
   // version without promoting it; preview URLs make each one viewable.
   "preview_urls": true,
-  // Uncomment once the site is ready to replace whatever answers on the domain today.
-  // Cloudflare then creates the DNS record and certificate itself. It fails if an
-  // A, AAAA or CNAME record already exists on the apex: delete that first.
-  // "routes": [
-  //   { "pattern": "hardtechvisionaries.com", "custom_domain": true },
-  //   { "pattern": "www.hardtechvisionaries.com", "custom_domain": true }
-  // ]
+  // Custom domains: Cloudflare creates the DNS records and certificates itself.
+  "routes": [
+    { "pattern": "hardtechvisionaries.com", "custom_domain": true },
+    { "pattern": "www.hardtechvisionaries.com", "custom_domain": true }
+  ]
 }
