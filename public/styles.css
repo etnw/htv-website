@@ -226,3 +226,6 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
 /* Legal pages: cream text for long reading. */
 .legal p,.legal li,.legal address{color:var(--text)}
 .legal a{color:var(--ink)}
+
+/* Team: one booking button per founder, under name and role. */
+.member .bk{margin-top:1.1rem;font-size:1rem;padding:.85rem 1rem}

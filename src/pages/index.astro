@@ -1,8 +1,12 @@
 ---
 // Home page: structure and text from Navneeta's draft. The draft's enquiry form
-// is not included in this version; contact is the booking link and email.
+// is not included in this version; each founder has a booking link and an email
+// address in the Team section.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
+
+// Until Navneeta has a booking page, her button opens an email to her.
+const bookNavneeta = site.bookingNavneeta || 'mailto:navneeta@hardtechvisionaries.com?subject=Call%20request';
 ---
 <BaseLayout title={site.name} description={site.description}>
 <main id="main">
@@ -12,7 +16,7 @@ import { site } from '../data/site';
     <p class="eye">Deep tech advisory <span>Silicon</span><span>IoT</span><span>Security</span></p>
     <h1>Bringing <span class="q">&lsquo;hard&rsquo;</span> vision to life</h1>
     <div class="cta">
-      <a class="p" href="#contact">Book a call</a>
+      <a class="p" href="#team">Book a call</a>
       <a class="s" href="#offer">See what we offer</a>
     </div>
   </div>
@@ -132,6 +136,7 @@ import { site } from '../data/site';
         </div>
         <h3>Navneeta Deo</h3>
         <p class="role">Co-Founder</p>
+        <a class="bk" href={bookNavneeta} target={site.bookingNavneeta ? '_blank' : undefined} rel={site.bookingNavneeta ? 'noopener noreferrer' : undefined}>Book a call with Navneeta</a>
         <a class="mail" href="mailto:navneeta@hardtechvisionaries.com">navneeta@hardtechvisionaries.com</a>
         <a class="li" href="https://www.linkedin.com/in/navdeo/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM10.1 9.5V21h5.16v-6.2c0-1.64.31-3.22 2.34-3.22 2 0 2.03 1.87 2.03 3.33V21h5.16v-7.1c0-4.3-.93-7.03-5.07-7.03-1.99 0-3.33 1.09-3.88 2.13h-.07V9.5H10.1z"/></svg>
@@ -144,6 +149,7 @@ import { site } from '../data/site';
         </div>
         <h3>Etienne Winkelmuller</h3>
         <p class="role">Co-Founder</p>
+        <a class="bk" href={site.booking} target="_blank" rel="noopener noreferrer">Book a call with Etienne</a>
         <a class="mail" href="mailto:etienne@hardtechvisionaries.com">etienne@hardtechvisionaries.com</a>
         <a class="li" href="https://www.linkedin.com/in/etiennewinkelmuller/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM10.1 9.5V21h5.16v-6.2c0-1.64.31-3.22 2.34-3.22 2 0 2.03 1.87 2.03 3.33V21h5.16v-7.1c0-4.3-.93-7.03-5.07-7.03-1.99 0-3.33 1.09-3.88 2.13h-.07V9.5H10.1z"/></svg>
@@ -212,22 +218,6 @@ import { site } from '../data/site';
       </div>
       <span></span>
     </div>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <div class="hd">
-      <span class="lab">Contact us</span>
-      <h2>Start with a call</h2>
-    </div>
-
-    <div class="book">
-      <h3>Book a 30-minute call</h3>
-      <p class="reach">We operate globally and work with clients wherever they are. Based in Germany.</p>
-      <a class="bk" href={site.booking} target="_blank" rel="noopener noreferrer">Open the calendar</a>
-      <p class="or">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
   </div>
 </section>
