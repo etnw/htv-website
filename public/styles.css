@@ -181,11 +181,29 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
 .offer li span,.soon{color:var(--text-2)}
 .offer h3 em{font-family:var(--d);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:.55rem}
 
-/* Team: both portraits in one tone; colour returns on hover. */
+/* Team: portraits in colour, personal email under name and role. */
 .team{max-width:760px}
-.photo img{filter:grayscale(1) contrast(1.06);transition:filter .4s ease}
-.member:hover .photo img{filter:none}
 .member .role{letter-spacing:.02em}
+.mail{display:block;margin-top:.8rem;font-size:.92rem;color:var(--text);text-decoration:none;word-break:break-word;
+  border-bottom:1px solid var(--line);padding-bottom:.55rem}
+.mail:hover{color:var(--hot);border-bottom-color:var(--hot)}
+
+/* News and press: one row per event (photo, event and talk, optional link). */
+.news .rows{border-top:1px solid var(--line)}
+.news .row{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) auto;gap:clamp(1rem,2.4vw,2.4rem);align-items:start;
+  padding:clamp(1.5rem,2.6vw,2.1rem) 0;border-bottom:1px solid var(--line-2)}
+.news figure{margin:0}
+.news .shot{aspect-ratio:3/2;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.news .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.news .ev{font-family:var(--d);font-weight:800;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink);line-height:1.15;margin-bottom:.9rem}
+.news .ev span{display:block;font-family:var(--d);font-weight:500;font-size:.84rem;color:var(--ink-2);margin-top:.35rem}
+.news .kind{font-family:var(--d);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:.4rem}
+.news .ttl{font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.45;color:var(--text);margin:0}
+.news .meta{font-size:.92rem;color:var(--text-2);margin:.4rem 0 0;line-height:1.45}
+.news .go{font-family:var(--d);font-weight:700;font-size:.88rem;text-decoration:none;color:var(--ink);
+  border:1.5px solid var(--line);padding:.55rem 1rem;white-space:nowrap;display:inline-block}
+.news .go:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+@media(max-width:860px){.news .row{grid-template-columns:1fr;gap:.7rem}.news .shot{max-width:26rem}.news .go{justify-self:start;margin-top:.3rem}}
 
 /* Contact */
 .contact .book{max-width:640px;margin-top:0;box-shadow:inset 0 2px 0 var(--ink)}
