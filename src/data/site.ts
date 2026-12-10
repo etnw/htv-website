@@ -14,7 +14,7 @@ export const site = {
   phoneE164: '+498955273295', // digits only, for tel: hrefs
   // Opened as a plain link, never embedded. The Datenschutz page has a Zeeg section for it.
   booking: 'https://zeeg.me/etiennewinkelmullerzeeg/introcall',
-  // TODO: Navneeta's booking page. While empty, her "Book a call" button is shown without a link.
+  // TODO: Navneeta's booking page. While empty, her "Book a call" button opens an email to her.
   bookingNavneeta: '' as string,
 
   // Meta description, taken from Navneeta's draft.
