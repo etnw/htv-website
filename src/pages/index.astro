@@ -4,9 +4,6 @@
 // address in the Team section.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-
-// Until Navneeta has a booking page, her button opens an email to her.
-const bookNavneeta = site.bookingNavneeta || 'mailto:navneeta@hardtechvisionaries.com?subject=Call%20request';
 ---
 <BaseLayout title={site.name} description={site.description}>
 <main id="main">
@@ -136,7 +133,11 @@ const bookNavneeta = site.bookingNavneeta || 'mailto:navneeta@hardtechvisionarie
         </div>
         <h3>Navneeta Deo</h3>
         <p class="role">Co-Founder</p>
-        <a class="bk" href={bookNavneeta} target={site.bookingNavneeta ? '_blank' : undefined} rel={site.bookingNavneeta ? 'noopener noreferrer' : undefined}>Book a call with Navneeta</a>
+        {site.bookingNavneeta ? (
+          <a class="bk" href={site.bookingNavneeta} target="_blank" rel="noopener noreferrer">Book a call with Navneeta</a>
+        ) : (
+          <span class="bk off">Book a call with Navneeta</span>
+        )}
         <a class="mail" href="mailto:navneeta@hardtechvisionaries.com">navneeta@hardtechvisionaries.com</a>
         <a class="li" href="https://www.linkedin.com/in/navdeo/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM10.1 9.5V21h5.16v-6.2c0-1.64.31-3.22 2.34-3.22 2 0 2.03 1.87 2.03 3.33V21h5.16v-7.1c0-4.3-.93-7.03-5.07-7.03-1.99 0-3.33 1.09-3.88 2.13h-.07V9.5H10.1z"/></svg>
