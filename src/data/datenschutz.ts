@@ -1,6 +1,7 @@
 // Datenschutzerklärung, adapted from the TEF site (etnw/tef-website,
 // src/data/datenschutz.ts): same provider (ETNW Consulting), same hosting
-// (Cloudflare Workers), same booking link (Zeeg, plain link, not embedded).
+// (Cloudflare Workers), same booking link (Zeeg, plain link, not embedded),
+// plus Navneeta's Calendly link (also a plain link).
 // It describes what this site does: no cookies, self-hosted fonts, no analytics,
 // no contact form. Re-check it whenever a service is added (form, analytics,
 // embeds) and when the provider changes from ETNW Consulting to the HTV entity.
@@ -93,12 +94,15 @@ export const sections: LegalSection[] = [
   {
     id: 'zeeg',
     navLabel: 'Terminbuchung',
-    heading: '7. Terminbuchung über Zeeg',
+    heading: '7. Terminbuchung über Zeeg und Calendly',
     blocks: [
-      'Für die Vereinbarung von Gesprächsterminen verlinken wir auf den externen Dienst Zeeg (zeeg.me). Anbieter ist die Zeeg GmbH, c/o Moghaddas, Friedrichstraße 114 A, 10117 Berlin, eingetragen im Handelsregister des Amtsgerichts Berlin (Charlottenburg) unter HRB 253807 B.',
-      'Die Buchungsseite ist nicht in diese Website eingebettet; es werden weder Skripte noch iFrames von Zeeg auf dieser Website geladen.',
-      'Erst wenn Sie den Link aktiv anklicken, verlassen Sie diese Website und rufen die Seiten des Anbieters auf. Ab diesem Zeitpunkt ist der Anbieter für die Verarbeitung Ihrer Daten verantwortlich. Die von Ihnen dort eingegebenen Angaben, typischerweise Name, E-Mail-Adresse, gewünschter Termin und Zeitzone sowie gegebenenfalls eine Nachricht, werden an uns übermittelt, damit wir den Termin wahrnehmen können.',
-      'Der Anbieter verarbeitet die Daten nach eigenen Angaben ausschließlich auf Servern in Deutschland. Eine Übermittlung in ein Drittland findet insoweit nicht statt.',
+      'Für die Vereinbarung von Gesprächsterminen verlinken wir auf zwei externe Buchungsdienste: Zeeg (zeeg.me) für Termine mit Etienne Winkelmuller und Calendly (calendly.com) für Termine mit Navneeta Deo.',
+      'Die Buchungsseiten sind nicht in diese Website eingebettet; es werden weder Skripte noch iFrames von Zeeg oder Calendly auf dieser Website geladen.',
+      'Erst wenn Sie einen der Links aktiv anklicken, verlassen Sie diese Website und rufen die Seiten des jeweiligen Anbieters auf. Ab diesem Zeitpunkt ist der Anbieter für die Verarbeitung Ihrer Daten verantwortlich. Die von Ihnen dort eingegebenen Angaben, typischerweise Name, E-Mail-Adresse, gewünschter Termin und Zeitzone sowie gegebenenfalls eine Nachricht, werden an uns übermittelt, damit wir den Termin wahrnehmen können.',
+      'Zeeg: Anbieter ist die Zeeg GmbH, c/o Moghaddas, Friedrichstraße 114 A, 10117 Berlin, eingetragen im Handelsregister des Amtsgerichts Berlin (Charlottenburg) unter HRB 253807 B. Der Anbieter verarbeitet die Daten nach eigenen Angaben ausschließlich auf Servern in Deutschland. Eine Übermittlung in ein Drittland findet insoweit nicht statt.',
+      // Calendly facts as of 11 December 2026, from calendly.com/privacy, calendly.com/dpa and the
+      // Calendly help centre (data storage). TODO: add Calendly's postal address once confirmed.
+      'Calendly: Anbieter ist die Calendly, LLC mit Sitz in den USA. Calendly speichert die Daten nach eigenen Angaben in Rechenzentren in den USA; bei einer Buchung über Calendly werden Ihre Daten daher in ein Drittland übermittelt. Calendly ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Für den Fall, dass dieses Abkommen entfällt, sieht die Auftragsverarbeitungsvereinbarung von Calendly die Standardvertragsklauseln der Europäischen Kommission vor. Weitere Informationen finden Sie in den Datenschutzhinweisen von Calendly unter calendly.com/privacy.',
       'Rechtsgrundlage für die Terminvereinbarung ist Art. 6 Abs. 1 lit. b DSGVO.',
     ],
   },
@@ -109,7 +113,7 @@ export const sections: LegalSection[] = [
     blocks: [
       'Die auf dieser Website verwendeten Schriftarten werden ausschliesslich lokal von unserem eigenen Server ausgeliefert. Es besteht keine Verbindung zu Google Fonts oder einem anderen Content Delivery Network für Schriften. Beim Aufruf dieser Website wird dadurch keine IP-Adresse an einen Schriftanbieter übertragen.',
       'Die Website bindet darüber hinaus keine externen Skripte, Karten, Videos, Social-Media-Plugins oder sonstigen Inhalte Dritter ein.',
-      'Die Seite enthält Links zu externen Websites, insbesondere zu LinkedIn, YouTube und zum Terminbuchungsdienst. Diese Links werden erst durch Ihren Klick aktiv. Auf die Datenverarbeitung durch die verlinkten Anbieter haben wir keinen Einfluss; es gelten deren Datenschutzbestimmungen.',
+      'Die Seite enthält Links zu externen Websites, insbesondere zu LinkedIn, YouTube und zu den Terminbuchungsdiensten. Diese Links werden erst durch Ihren Klick aktiv. Auf die Datenverarbeitung durch die verlinkten Anbieter haben wir keinen Einfluss; es gelten deren Datenschutzbestimmungen.',
     ],
   },
   {
@@ -163,4 +167,4 @@ export const sections: LegalSection[] = [
 ];
 
 // Shown at the foot of the page. Update whenever the text above changes.
-export const stand = '8. Dezember 2026';
+export const stand = '11. Dezember 2026';
